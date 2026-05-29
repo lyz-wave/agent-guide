@@ -1013,6 +1013,69 @@
             color: var(--accent-red);
         }
         
+        /* ========== 控制面板 ========== */
+        .control-panel {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .control-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        
+        .control-btn:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+        }
+        
+        .font-size-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .theme-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .sim-answer-btn {
+            padding: 0.5rem 1rem;
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .sim-answer-btn:hover {
+            background: var(--accent-blue);
+        }
+        
+        .debug-check {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-green);
+        }
+        
         /* ========== 回到顶部按钮 ========== */
         .back-to-top {
             position: fixed;
@@ -1060,10 +1123,33 @@
     <!-- 回到顶部按钮 -->
     <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
     
+    <!-- 控制面板 -->
+    <div class="control-panel" id="controlPanel">
+        <div class="font-size-control">
+            <button class="control-btn" onclick="changeFontSize(-1)">A-</button>
+            <span style="color: var(--text-secondary); font-size: 0.8rem;" id="fontSizeLabel">100%</span>
+            <button class="control-btn" onclick="changeFontSize(1)">A+</button>
+        </div>
+        <div class="theme-toggle">
+            <button class="control-btn" onclick="toggleTheme('dark')">🌙</button>
+            <button class="control-btn" onclick="toggleTheme('light')">☀️</button>
+        </div>
+        <button class="control-btn" onclick="toggleBookmarks()">🔖 书签</button>
+        <button class="control-btn" onclick="navigateSection(-1)">⬆️ 上一章</button>
+        <button class="control-btn" onclick="navigateSection(1)">⬇️ 下一章</button>
+    </div>
+    
+    <!-- 书签面板 -->
+    <div id="bookmarkPanel" style="display: none; position: fixed; top: 80px; right: 140px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem; z-index: 999; max-height: 400px; overflow-y: auto; min-width: 250px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+        <h4 style="color: var(--accent-purple); margin-bottom: 1rem;">🔖 我的书签</h4>
+        <div id="bookmarkList"><p style="color: var(--text-secondary);">暂无书签，双击卡片可添加</p></div>
+    </div>
+    
     <div class="container">
         <header>
             <h1>🤖 AI Agent 架构设计指南</h1>
             <p class="subtitle">7 种主流 Agent 架构 | 生动形象解释 | 核心原理深度剖析</p>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem; font-size: 0.9rem;">📖 预计阅读时间：<span style="color: var(--accent-green);">约 45 分钟</span> | 快捷键：← → 切换章节</p>
             
             <!-- 架构选择器 -->
             <div style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-card); border: 2px solid var(--accent-purple); border-radius: 12px;">
@@ -3807,6 +3893,615 @@ result = agent.run(<span style="color: var(--accent-orange);">"解释什么是�
             </div>
         </section>
         
+        <!-- ========== 架构组合模式 ========== -->
+        <section id="combo" class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🔗</span>
+                <h2 class="section-title">架构组合模式 - 实战中的混合设计</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📌 为什么需要组合架构？</h3>
+                
+                <div class="metaphor-box">
+                    <div class="metaphor-content">
+                        <p><span class="metaphor-highlight">单一架构 = 单一工具，组合架构 = 工具套装</span></p>
+                        <p style="margin-top: 1rem;">就像<strong>装修房子</strong>：</p>
+                        <ul style="margin-left: 1.5rem;">
+                            <li>只用锤子 → 干不了精细活</li>
+                            <li>只用螺丝刀 → 敲不了钉子</li>
+                            <li><strong style="color: var(--accent-green);">组合使用</strong> → 锤子敲钉 + 螺丝刀拧螺丝 + 尺子测量 = 完美装修</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--accent-purple); margin: 1.5rem 0 1rem;">🏆 5 种经典组合模式</h4>
+                
+                <div style="display: grid; gap: 1.5rem;">
+                    <!-- 组合1 -->
+                    <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border-left: 4px solid var(--accent-blue);">
+                        <h5 style="color: var(--accent-blue); margin-bottom: 0.75rem;">1️⃣ ReAct + RAG = 智能问答助手</h5>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>场景：</strong>需要工具调用 + 知识检索的问答系统</p>
+                        <div class="code-block-wrapper">
+                            <button class="copy-btn" onclick="copyCode(this)">📋 复制</button>
+                            <div class="code-block" style="background: #0d1117; padding: 1rem; border-radius: 8px;">
+<pre style="color: var(--text-primary); font-family: 'Fira Code', monospace; font-size: 0.8rem;">
+<span style="color: var(--text-secondary);"># 🔗 ReAct + RAG 组合流程</span>
+
+用户问题: "公司报销流程是什么？截止日期是几号？"
+    │
+    ▼
+<span style="color: var(--accent-purple);">Thought</span>: 需要查询公司制度文档
+    │
+    ▼
+<span style="color: var(--accent-cyan);">Action</span>: rag_search(query="报销流程")
+    │
+    ▼
+<span style="color: var(--accent-green);">Observation</span>: 从知识库检索到报销制度文档...
+    │
+    ▼
+<span style="color: var(--accent-purple);">Thought</span>: 还需要查询截止日期，调用日历API
+    │
+    ▼
+<span style="color: var(--accent-cyan);">Action</span>: calendar_lookup(event="报销截止")
+    │
+    ▼
+<span style="color: var(--accent-green);">Observation</span>: 报销截止日期是每月25号
+    │
+    ▼
+<span style="color: var(--accent-orange);">Final Answer</span>: 根据公司制度，报销流程是...
+</pre>
+                            </div>
+                        </div>
+                        <p style="margin-top: 0.75rem; color: var(--accent-green);">✅ 优势：知识库 + 工具调用，覆盖更广</p>
+                    </div>
+                    
+                    <!-- 组合2 -->
+                    <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border-left: 4px solid var(--accent-purple);">
+                        <h5 style="color: var(--accent-purple); margin-bottom: 0.75rem;">2️⃣ Plan-Execute + Multi-Agent = 项目管理系统</h5>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>场景：</strong>复杂项目需要规划 + 多角色协作</p>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; font-family: monospace; font-size: 0.85rem;">
+                            <p style="color: var(--accent-cyan);">📋 Planner Agent 制定计划：</p>
+                            <p style="color: var(--text-secondary); margin-left: 1rem;">Step 1: 需求分析 → <span style="color: var(--accent-blue);">Analyst Agent</span></p>
+                            <p style="color: var(--text-secondary); margin-left: 1rem;">Step 2: 架构设计 → <span style="color: var(--accent-purple);">Architect Agent</span></p>
+                            <p style="color: var(--text-secondary); margin-left: 1rem;">Step 3: 代码开发 → <span style="color: var(--accent-green);">Developer Agent</span></p>
+                            <p style="color: var(--text-secondary); margin-left: 1rem;">Step 4: 测试验收 → <span style="color: var(--accent-orange);">QA Agent</span></p>
+                        </div>
+                        <p style="margin-top: 0.75rem; color: var(--accent-green);">✅ 优势：宏观规划 + 微观执行，分工明确</p>
+                    </div>
+                    
+                    <!-- 组合3 -->
+                    <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border-left: 4px solid var(--accent-green);">
+                        <h5 style="color: var(--accent-green); margin-bottom: 0.75rem;">3️⃣ RAG + Reflexion = 高质量知识问答</h5>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>场景：</strong>需要高准确率的知识问答（法律、医疗）</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 150px; padding: 0.75rem; background: var(--bg-primary); border-radius: 8px;">
+                                <p style="color: var(--accent-blue); font-size: 0.9rem;">第1轮 RAG</p>
+                                <p style="color: var(--text-secondary); font-size: 0.8rem;">检索 → 生成初版答案</p>
+                            </div>
+                            <div style="flex: 1; min-width: 150px; padding: 0.75rem; background: var(--bg-primary); border-radius: 8px;">
+                                <p style="color: var(--accent-purple); font-size: 0.9rem;">Reflexion</p>
+                                <p style="color: var(--text-secondary); font-size: 0.8rem;">自我评估 → 发现遗漏</p>
+                            </div>
+                            <div style="flex: 1; min-width: 150px; padding: 0.75rem; background: var(--bg-primary); border-radius: 8px;">
+                                <p style="color: var(--accent-green); font-size: 0.9rem;">第2轮 RAG</p>
+                                <p style="color: var(--text-secondary); font-size: 0.8rem;">补充检索 → 完善答案</p>
+                            </div>
+                        </div>
+                        <p style="margin-top: 0.75rem; color: var(--accent-green);">✅ 优势：自我检查 + 补充检索，准确率提升 30%+</p>
+                    </div>
+                    
+                    <!-- 组合4 -->
+                    <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border-left: 4px solid var(--accent-orange);">
+                        <h5 style="color: var(--accent-orange); margin-bottom: 0.75rem;">4️⃣ Tool-Calling + Agentic RAG = 智能助手</h5>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>场景：</strong>Siri/小爱同学级别的智能助手</p>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px;">
+                            <p style="color: var(--text-primary);">用户: "帮我订明天去上海的机票，顺便查下那边天气"</p>
+                            <p style="color: var(--accent-cyan); margin-top: 0.5rem;">→ Agentic RAG 判断：需要检索航班信息 + 调用天气API</p>
+                            <p style="color: var(--accent-blue); margin-top: 0.5rem;">→ Tool-Calling 执行：航班查询工具 + 天气API</p>
+                            <p style="color: var(--accent-green); margin-top: 0.5rem;">→ 结果整合：明天上海航班推荐 + 天气预报</p>
+                        </div>
+                        <p style="margin-top: 0.75rem; color: var(--accent-green);">✅ 优势：自主决策 + 工具执行，真正智能</p>
+                    </div>
+                    
+                    <!-- 组合5 -->
+                    <div style="padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px; border-left: 4px solid var(--accent-cyan);">
+                        <h5 style="color: var(--accent-cyan); margin-bottom: 0.75rem;">5️⃣ 全家桶：Multi-Agent + RAG + Tool-Calling + Reflexion</h5>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;"><strong>场景：</strong>企业级 AI 系统（如 AutoGPT、MetaGPT）</p>
+                        <table class="comparison-table" style="font-size: 0.85rem;">
+                            <tr>
+                                <th>组件</th>
+                                <th>职责</th>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--accent-purple);">Supervisor Agent</strong></td>
+                                <td>任务分发、结果汇总</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--accent-blue);">Research Agent</strong></td>
+                                <td>RAG 检索 + 网络搜索</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--accent-cyan);">Tool Agent</strong></td>
+                                <td>API 调用、代码执行</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--accent-green);">Writer Agent</strong></td>
+                                <td>内容生成、格式化</td>
+                            </tr>
+                            <tr>
+                                <td><strong style="color: var(--accent-orange);">Critic Agent</strong></td>
+                                <td>Reflexion 质量检查</td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 0.75rem; color: var(--accent-green);">✅ 优势：能力全面，可处理复杂任务链</p>
+                    </div>
+                </div>
+                
+                <div class="interview-tip" style="margin-top: 2rem;">
+                    <div class="interview-tip-title">💡 面试黄金回答</div>
+                    <p><strong>Q: 项目中如何选择架构组合？</strong></p>
+                    <p style="margin-top: 0.5rem;">回答模板：</p>
+                    <ol style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li>先分析需求：需要知识？工具？协作？反思？</li>
+                        <li>选择主架构：核心功能决定</li>
+                        <li>补充辅助架构：弥补主架构短板</li>
+                        <li>评估成本：组合越复杂，Token 消耗越高</li>
+                    </ol>
+                    <p style="margin-top: 1rem; color: var(--accent-green);">例如："我们的智能客服系统采用 ReAct + RAG 组合，ReAct 处理多轮对话和工具调用，RAG 提供知识支持，准确率比单一架构提升 25%。"</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== 面试场景模拟 ========== -->
+        <section id="interview-sim" class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🎬</span>
+                <h2 class="section-title">面试场景模拟 - 真实问答演练</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📌 3 场模拟面试</h3>
+                
+                <!-- 场景1 -->
+                <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">👨‍💼</span>
+                        <div>
+                            <h4 style="color: var(--accent-blue);">场景 1：初级开发岗面试</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">面试官关注基础概念理解</p>
+                        </div>
+                    </div>
+                    
+                    <div id="sim1-q1" style="margin-bottom: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <p style="color: var(--accent-orange);">🎤 面试官：</p>
+                            <p style="color: var(--text-primary);">"请简单介绍一下 ReAct 架构，以及它和普通 LLM 对话有什么区别？"</p>
+                        </div>
+                        <button onclick="toggleSimAnswer('sim1-a1')" style="padding: 0.5rem 1rem; background: var(--accent-purple); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            💡 查看参考答案
+                        </button>
+                        <div id="sim1-a1" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(63, 185, 80, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                            <p style="color: var(--accent-green);">✅ 参考回答：</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"ReAct 是一种让 LLM 边思考边行动的架构，核心是 <strong>Thought-Action-Observation</strong> 循环。"</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"和普通对话的区别：普通 LLM 只能'说话'，ReAct 让 LLM 能'做事'——比如查询天气、搜索信息、调用 API。"</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"举个例子：用户问'北京天气'，普通 LLM 只能瞎猜，ReAct 会调用天气 API 获取真实数据。"</p>
+                        </div>
+                    </div>
+                    
+                    <div id="sim1-q2" style="margin-bottom: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <p style="color: var(--accent-orange);">🎤 面试官：</p>
+                            <p style="color: var(--text-primary);">"RAG 是什么？为什么说它像'开卷考试'？"</p>
+                        </div>
+                        <button onclick="toggleSimAnswer('sim1-a2')" style="padding: 0.5rem 1rem; background: var(--accent-purple); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            💡 查看参考答案
+                        </button>
+                        <div id="sim1-a2" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(63, 185, 80, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                            <p style="color: var(--accent-green);">✅ 参考回答：</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"RAG = Retrieval-Augmented Generation，检索增强生成。"</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"像'开卷考试'是因为：LLM 不需要把知识记在脑子里（闭卷），而是在回答问题时去'翻书'（检索知识库）。"</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"优势：知识可实时更新，不用重新训练模型；答案有据可查，减少幻觉。"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 场景2 -->
+                <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">👩‍💻</span>
+                        <div>
+                            <h4 style="color: var(--accent-purple);">场景 2：中级开发岗面试</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">面试官关注架构设计和权衡</p>
+                        </div>
+                    </div>
+                    
+                    <div id="sim2-q1" style="margin-bottom: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <p style="color: var(--accent-orange);">🎤 面试官：</p>
+                            <p style="color: var(--text-primary);">"如果你要设计一个智能客服系统，你会选择什么架构？为什么？"</p>
+                        </div>
+                        <button onclick="toggleSimAnswer('sim2-a1')" style="padding: 0.5rem 1rem; background: var(--accent-purple); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            💡 查看参考答案
+                        </button>
+                        <div id="sim2-a1" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(63, 185, 80, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                            <p style="color: var(--accent-green);">✅ 参考回答：</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"我会选择 <strong>ReAct + RAG 组合</strong>：</p>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                <li><strong>RAG</strong>：客服需要回答产品问题，必须有知识库支持</li>
+                                <li><strong>ReAct</strong>：客服可能需要查订单、转人工、调用工单系统——需要工具调用能力</li>
+                            </ul>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"成本考虑：如果问题简单，可以先用 RAG 快速回答；复杂问题再走 ReAct 流程。"</p>
+                        </div>
+                    </div>
+                    
+                    <div id="sim2-q2" style="margin-bottom: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <p style="color: var(--accent-orange);">🎤 面试官：</p>
+                            <p style="color: var(--text-primary);">"Multi-Agent 系统中，Agent 之间如何通信？有什么优缺点？"</p>
+                        </div>
+                        <button onclick="toggleSimAnswer('sim2-a2')" style="padding: 0.5rem 1rem; background: var(--accent-purple); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            💡 查看参考答案
+                        </button>
+                        <div id="sim2-a2" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(63, 185, 80, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                            <p style="color: var(--accent-green);">✅ 参考回答：</p>
+                            <table class="comparison-table" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                                <tr><th>方式</th><th>优点</th><th>缺点</th></tr>
+                                <tr><td><strong style="color: var(--accent-blue);">共享内存</strong></td><td>简单、实时</td><td>竞争问题、难以调试</td></tr>
+                                <tr><td><strong style="color: var(--accent-purple);">消息传递</strong></td><td>解耦、可扩展</td><td>延迟、消息丢失风险</td></tr>
+                                <tr><td><strong style="color: var(--accent-cyan);">黑板模式</strong></td><td>知识共享、灵活</td><td>一致性维护复杂</td></tr>
+                            </table>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"LangGraph 用共享内存（State），AutoGen 用消息传递。根据场景选择。"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 场景3 -->
+                <div style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">🧑‍🔬</span>
+                        <div>
+                            <h4 style="color: var(--accent-green);">场景 3：高级/架构师面试</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">面试官关注系统设计、成本、性能</p>
+                        </div>
+                    </div>
+                    
+                    <div id="sim3-q1" style="margin-bottom: 1rem;">
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                            <p style="color: var(--accent-orange);">🎤 面试官：</p>
+                            <p style="color: var(--text-primary);">"设计一个支持 10000 QPS 的 Agent 系统，你会怎么做？"</p>
+                        </div>
+                        <button onclick="toggleSimAnswer('sim3-a1')" style="padding: 0.5rem 1rem; background: var(--accent-purple); color: white; border: none; border-radius: 6px; cursor: pointer;">
+                            💡 查看参考答案
+                        </button>
+                        <div id="sim3-a1" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(63, 185, 80, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                            <p style="color: var(--accent-green);">✅ 参考回答：</p>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"<strong>分层架构设计：</strong></p>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                                <li><strong>入口层</strong>：负载均衡 + 限流（令牌桶算法）</li>
+                                <li><strong>路由层</strong>：问题分类，简单问题走 RAG（快），复杂问题走 ReAct（慢但准）</li>
+                                <li><strong>执行层</strong>：Agent 池化，预加载模型，避免冷启动</li>
+                                <li><strong>缓存层</strong>：Redis 缓存热点问答，命中率 60%+</li>
+                            </ul>
+                            <p style="color: var(--text-primary); margin-top: 0.5rem;">"<strong>成本优化：</strong>小模型路由 + 大模型处理复杂问题，Token 成本降低 40%。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== 常见坑与调试 ========== -->
+        <section id="debugging" class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🐛</span>
+                <h2 class="section-title">常见坑与调试 - 踩坑经验总结</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📌 7 大常见坑</h3>
+                
+                <div class="warning-box" style="margin-top: 1rem;">
+                    <div class="warning-title">🚨 坑 1：无限循环</div>
+                    <p><strong>症状：</strong>Agent 一直在 Thought-Action-Observation 循环，永不停止</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>没有设置最大迭代次数，或停止条件判断错误</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li>设置 <code style="background: var(--bg-primary); padding: 0.2rem 0.5rem; border-radius: 4px;">max_iterations=10</code></li>
+                        <li>在 Prompt 中明确："如果无法完成任务，返回'无法完成'"</li>
+                        <li>检测重复状态：如果连续 3 次相同 Action，强制退出</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 2：工具选择错误</div>
+                    <p><strong>症状：</strong>Agent 选错工具，比如搜索问题却调用了计算器</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>工具描述不清晰，或工具数量太多（>8个）</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li>优化工具 description："搜索工具：用于查找XXX类型的信息，输入XXX，输出XXX"</li>
+                        <li>使用 Multi-Agent 分工，每个 Agent 只负责 3-5 个工具</li>
+                        <li>添加工具选择示例到 Prompt</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 3：RAG 检索不准</div>
+                    <p><strong>症状：</strong>检索结果与问题无关</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>Query 与文档语义不匹配，或 Chunk 切分不当</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li><strong>Query 改写</strong>：用户问"报销"，扩展为"费用报销流程制度"</li>
+                        <li><strong>Hybrid Search</strong>：向量检索 + 关键词检索结合</li>
+                        <li><strong>Reranker</strong>：检索后用 Cross-Encoder 重排序</li>
+                        <li><strong>Chunk 优化</strong>：按语义边界切分，保留上下文</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 4：幻觉问题</div>
+                    <p><strong>症状：</strong>Agent 编造不存在的事实</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>模型置信度过高，缺乏事实核查</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li><strong>RAG</strong>：答案必须基于检索内容</li>
+                        <li><strong>引用标注</strong>：要求输出时标注来源</li>
+                        <li><strong>Temperature=0</strong>：降低创造性，提高准确性</li>
+                        <li><strong>NLI 检测</strong>：用模型检测答案是否有矛盾</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 5：Token 超限</div>
+                    <p><strong>症状：</strong>上下文太长，超出模型窗口</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>对话历史累积、RAG 检索结果过多</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li><strong>对话压缩</strong>：保留关键信息，删除冗余</li>
+                        <li><strong>滑动窗口</strong>：只保留最近 N 轮对话</li>
+                        <li><strong>RAG 筛选</strong>：只返回 Top-3 最相关文档</li>
+                        <li><strong>长上下文模型</strong>：用 Claude 200K / GPT-4 Turbo</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 6：成本失控</div>
+                    <p><strong>症状：</strong>Token 消耗远超预期</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>没有监控、Prompt 过长、重复调用</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li><strong>Token 计数</strong>：每次调用记录消耗</li>
+                        <li><strong>缓存</strong>：相同问题直接返回缓存结果</li>
+                        <li><strong>小模型路由</strong>：简单问题用 GPT-3.5，复杂问题用 GPT-4</li>
+                        <li><strong>Prompt 压缩</strong>：去除冗余描述</li>
+                    </ul>
+                </div>
+                
+                <div class="warning-box">
+                    <div class="warning-title">🚨 坑 7：Multi-Agent 死锁</div>
+                    <p><strong>症状：</strong>Agent A 等待 B，B 等待 A，互相卡住</p>
+                    <p style="margin-top: 0.5rem;"><strong>原因：</strong>依赖关系设计错误</p>
+                    <p style="margin-top: 0.5rem; color: var(--accent-green);"><strong>解决：</strong></p>
+                    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+                        <li><strong>超时机制</strong>：每个 Agent 设置超时时间</li>
+                        <li><strong>DAG 设计</strong>：确保依赖关系无环</li>
+                        <li><strong>Supervisor 协调</strong>：统一调度，避免直接依赖</li>
+                    </ul>
+                </div>
+                
+                <h4 style="color: var(--accent-purple); margin: 2rem 0 1rem;">🔧 调试 Checklist</h4>
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 12px;">
+                    <div style="display: grid; gap: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>日志记录：每个步骤的输入输出</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>可视化：绘制 Agent 调用链路图</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>Mock 测试：外部依赖用 Mock 替代</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>单元测试：每个 Agent 独立测试</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>性能监控：Token 消耗、延迟追踪</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" class="debug-check"> 
+                            <span>错误处理：失败重试、降级策略</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== 生产部署经验 ========== -->
+        <section id="production" class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🚀</span>
+                <h2 class="section-title">生产部署经验 - 工程化实战</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📌 模型选择策略</h3>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>任务类型</th>
+                        <th>推荐模型</th>
+                        <th>原因</th>
+                        <th>成本</th>
+                    </tr>
+                    <tr>
+                        <td><strong>简单问答</strong></td>
+                        <td>GPT-3.5 / Claude Instant</td>
+                        <td>速度快、成本低</td>
+                        <td>$$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>复杂推理</strong></td>
+                        <td>GPT-4 / Claude 3 Opus</td>
+                        <td>推理能力强</td>
+                        <td>$$$$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>长文档处理</strong></td>
+                        <td>Claude 3 (200K)</td>
+                        <td>超长上下文</td>
+                        <td>$$$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>代码生成</strong></td>
+                        <td>GPT-4 / DeepSeek Coder</td>
+                        <td>代码能力强</td>
+                        <td>$$$</td>
+                    </tr>
+                    <tr>
+                        <td><strong>成本敏感</strong></td>
+                        <td>Llama 3 / Qwen</td>
+                        <td>开源免费</td>
+                        <td>$</td>
+                    </tr>
+                </table>
+                
+                <h4 style="color: var(--accent-purple); margin: 2rem 0 1rem;">💰 成本核算案例</h4>
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 12px;">
+                    <p style="color: var(--accent-cyan); margin-bottom: 1rem;">案例：日均 10000 次问答的智能客服</p>
+                    <div class="code-block-wrapper">
+                        <button class="copy-btn" onclick="copyCode(this)">📋 复制</button>
+                        <div class="code-block" style="background: #0d1117; padding: 1rem; border-radius: 8px;">
+<pre style="color: var(--text-primary); font-family: 'Fira Code', monospace; font-size: 0.8rem;">
+<span style="color: var(--text-secondary);"># 成本计算</span>
+日均请求: 10,000 次
+平均 Token: 输入 500 + 输出 300 = 800 Token
+
+<span style="color: var(--accent-red);">方案 A：全用 GPT-4</span>
+成本 = 10,000 × 800 × $0.03/1K = <span style="color: var(--accent-red);">$240/天 = $7,200/月</span>
+
+<span style="color: var(--accent-green);">方案 B：GPT-3.5 路由 + GPT-4 复杂问题 (20%)</span>
+简单问题: 8,000 × 800 × $0.002/1K = $12.8/天
+复杂问题: 2,000 × 800 × $0.03/1K = $48/天
+总计 = <span style="color: var(--accent-green);">$60.8/天 = $1,824/月</span>
+
+<span style="color: var(--accent-green);">节省 75%！</span>
+</pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--accent-purple); margin: 2rem 0 1rem;">📊 监控告警指标</h4>
+                <div class="key-points-grid">
+                    <div class="key-point">
+                        <div class="key-point-title">延迟 P99</div>
+                        <p>目标 < 5s，超过告警</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">成功率</div>
+                        <p>目标 > 99%，低于告警</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">Token 消耗</div>
+                        <p>日预算告警线</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">错误率</div>
+                        <p>目标 < 1%，超过告警</p>
+                    </div>
+                </div>
+                
+                <div class="interview-tip" style="margin-top: 2rem;">
+                    <div class="interview-tip-title">💡 面试加分项</div>
+                    <p>提到以下经验会加分：</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-secondary);">
+                        <li>✅ 实际部署过 Agent 系统</li>
+                        <li>✅ 做过成本优化（具体数字）</li>
+                        <li>✅ 处理过高并发场景</li>
+                        <li>✅ 有监控告警经验</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========== 最新趋势 ========== -->
+        <section id="trends" class="section fade-in">
+            <div class="section-header">
+                <span class="section-icon">🔮</span>
+                <h2 class="section-title">最新趋势 - 2025 前沿技术</h2>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">📌 3 大前沿协议</h3>
+                
+                <div style="display: grid; gap: 1.5rem;">
+                    <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(88, 166, 255, 0.1), rgba(163, 113, 247, 0.1)); border-radius: 12px; border: 1px solid var(--accent-blue);">
+                        <h4 style="color: var(--accent-blue); margin-bottom: 1rem;">🔌 MCP (Model Context Protocol)</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Anthropic 推出的标准化协议，让 AI 模型安全连接数据源和工具</p>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px;">
+                            <p style="color: var(--accent-cyan); font-size: 0.9rem;">核心概念：</p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                                <li><strong>Resources</strong>：文件、数据库等数据源</li>
+                                <li><strong>Tools</strong>：可调用的函数/API</li>
+                                <li><strong>Prompts</strong>：预定义的提示模板</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 1rem; color: var(--accent-green);">✅ 面试加分：了解 MCP 能体现你对前沿技术的关注</p>
+                    </div>
+                    
+                    <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(63, 185, 80, 0.1), rgba(57, 197, 207, 0.1)); border-radius: 12px; border: 1px solid var(--accent-green);">
+                        <h4 style="color: var(--accent-green); margin-bottom: 1rem;">🤝 A2A (Agent-to-Agent Protocol)</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Google 推出的 Agent 间通信协议，实现不同 Agent 系统互操作</p>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px;">
+                            <p style="color: var(--accent-cyan); font-size: 0.9rem;">应用场景：</p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                                <li>Claude Agent 调用 GPT Agent</li>
+                                <li>企业内部不同 Agent 系统协作</li>
+                                <li>跨平台 Agent 编排</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 1rem; color: var(--accent-green);">✅ 面试加分：提到 A2A 展示你对行业标准的关注</p>
+                    </div>
+                    
+                    <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(210, 153, 34, 0.1), rgba(248, 81, 73, 0.1)); border-radius: 12px; border: 1px solid var(--accent-orange);">
+                        <h4 style="color: var(--accent-orange); margin-bottom: 1rem;">🧠 Agentic Workflow</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">Andrew Ng 推广的理念：让 AI 自主规划工作流而非固定流程</p>
+                        <div style="background: var(--bg-primary); padding: 1rem; border-radius: 8px;">
+                            <p style="color: var(--accent-cyan); font-size: 0.9rem;">核心思想：</p>
+                            <ul style="margin-left: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                                <li>AI 自主决定下一步</li>
+                                <li>人类只给目标，不给步骤</li>
+                                <li>迭代优化而非一次性输出</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--accent-purple); margin: 2rem 0 1rem;">📈 2025 趋势预测</h4>
+                <div class="key-points-grid">
+                    <div class="key-point">
+                        <div class="key-point-title">多模态 Agent</div>
+                        <p>图文音视频统一处理</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">端侧 Agent</div>
+                        <p>手机本地运行，隐私优先</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">Agent 操作系统</div>
+                        <p>专门的 Agent 运行平台</p>
+                    </div>
+                    <div class="key-point">
+                        <div class="key-point-title">自主 Agent</div>
+                        <p>长期目标，自主执行</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
         <!-- 📝 学习测验 -->
         <section id="quiz" class="section fade-in">
             <div class="section-header">
@@ -4918,6 +5613,149 @@ result = agent.run(<span style="color: var(--accent-orange);">"解释什么是�
                         console.log('SW registration failed:', error);
                     });
             });
+        }
+        
+        // ========== 字体大小调节 ==========
+        let currentFontSize = 100;
+        
+        function changeFontSize(delta) {
+            currentFontSize = Math.max(80, Math.min(130, currentFontSize + delta * 5));
+            document.querySelector('.container').style.fontSize = currentFontSize + '%';
+            document.getElementById('fontSizeLabel').textContent = currentFontSize + '%';
+            localStorage.setItem('agentGuideFontSize', currentFontSize);
+        }
+        
+        (function() {
+            const saved = localStorage.getItem('agentGuideFontSize');
+            if (saved) {
+                currentFontSize = parseInt(saved);
+                document.querySelector('.container').style.fontSize = currentFontSize + '%';
+                document.getElementById('fontSizeLabel').textContent = currentFontSize + '%';
+            }
+        })();
+        
+        // ========== 主题切换 ==========
+        function toggleTheme(theme) {
+            const root = document.documentElement;
+            if (theme === 'light') {
+                root.style.setProperty('--bg-primary', '#f6f8fa');
+                root.style.setProperty('--bg-secondary', '#ffffff');
+                root.style.setProperty('--bg-card', '#ffffff');
+                root.style.setProperty('--bg-card-alt', '#f6f8fa');
+                root.style.setProperty('--text-primary', '#1f2328');
+                root.style.setProperty('--text-secondary', '#656d76');
+                root.style.setProperty('--border-color', '#d0d7de');
+                localStorage.setItem('agentGuideTheme', 'light');
+            } else {
+                root.style.setProperty('--bg-primary', '#0d1117');
+                root.style.setProperty('--bg-secondary', '#161b22');
+                root.style.setProperty('--bg-card', '#21262d');
+                root.style.setProperty('--bg-card-alt', '#1c2128');
+                root.style.setProperty('--text-primary', '#e6edf3');
+                root.style.setProperty('--text-secondary', '#8b949e');
+                root.style.setProperty('--border-color', '#30363d');
+                localStorage.setItem('agentGuideTheme', 'dark');
+            }
+        }
+        
+        (function() {
+            const saved = localStorage.getItem('agentGuideTheme');
+            if (saved) toggleTheme(saved);
+        })();
+        
+        // ========== 键盘导航 ==========
+        const sectionOrder = ['react', 'plan', 'multi', 'rag', 'tool', 'agentic', 'reflexion', 'compare', 'basics', 'combo', 'interview-sim', 'debugging', 'production', 'trends', 'code-examples', 'quiz'];
+        
+        function navigateSection(direction) {
+            const currentActive = document.querySelector('.nav-item.active');
+            let currentId = '';
+            if (currentActive) {
+                const match = currentActive.getAttribute('onclick').match(/scrollToSection\('(\w+)'\)/);
+                if (match) currentId = match[1];
+            }
+            let currentIndex = sectionOrder.indexOf(currentId);
+            if (currentIndex === -1) currentIndex = 0;
+            const newIndex = Math.max(0, Math.min(sectionOrder.length - 1, currentIndex + direction));
+            scrollToSection(sectionOrder[newIndex]);
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                navigateSection(-1);
+            } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                navigateSection(1);
+            }
+        });
+        
+        // ========== 书签功能 ==========
+        let bookmarks = [];
+        
+        function loadBookmarks() {
+            const saved = localStorage.getItem('agentGuideBookmarks');
+            if (saved) bookmarks = JSON.parse(saved);
+            renderBookmarks();
+        }
+        
+        function saveBookmarks() {
+            localStorage.setItem('agentGuideBookmarks', JSON.stringify(bookmarks));
+        }
+        
+        function addBookmark(text, sectionId) {
+            bookmarks.push({ text: text.substring(0, 80), sectionId, time: new Date().toLocaleString() });
+            saveBookmarks();
+            renderBookmarks();
+        }
+        
+        function removeBookmark(index) {
+            bookmarks.splice(index, 1);
+            saveBookmarks();
+            renderBookmarks();
+        }
+        
+        function renderBookmarks() {
+            const list = document.getElementById('bookmarkList');
+            if (bookmarks.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary);">暂无书签，双击卡片可添加</p>';
+                return;
+            }
+            list.innerHTML = bookmarks.map((b, i) => `
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p style="font-size: 0.9rem; color: var(--text-primary);">${b.text}</p>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">${b.time} · ${b.sectionId}</p>
+                    </div>
+                    <button onclick="removeBookmark(${i}); scrollToSection('${b.sectionId}') " style="background: none; border: none; color: var(--accent-red); cursor: pointer; font-size: 1rem;">✕</button>
+                </div>
+            `).join('');
+        }
+        
+        function toggleBookmarks() {
+            const panel = document.getElementById('bookmarkPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // 双击卡片添加书签
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('dblclick', () => {
+                const section = card.closest('.section');
+                const sectionId = section ? section.getAttribute('id') : '';
+                const cardTitle = card.querySelector('.card-title');
+                if (cardTitle) {
+                    addBookmark(cardTitle.textContent, sectionId);
+                    cardTitle.style.color = 'var(--accent-orange)';
+                    setTimeout(() => { cardTitle.style.color = ''; }, 1000);
+                }
+            });
+        });
+        
+        loadBookmarks();
+        
+        // ========== 面试场景模拟 ==========
+        function toggleSimAnswer(id) {
+            const el = document.getElementById(id);
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
         }
     </script>
 </body>
